@@ -1,7 +1,7 @@
-﻿#include <vector>
+#include <vector>
 #include <fstream>
 #include <limits>
-#include <iostream>
+
 
 using namespace std;
 
@@ -15,7 +15,7 @@ int main()
 
 	vector<pair<int, int>> matrixs(s);
 
-	for(int i=0; i <s; i++)
+	for (int i = 0; i < s; i++)
 	{
 		int n, m;
 		read >> n >> m;
@@ -24,22 +24,25 @@ int main()
 	read.close();
 
 	vector<vector<int>> f(s, vector<int>(s, 0));
-
-	for (int i=0; i< s-1; i++)
+	
+	for (int x = 2; x <= s; x++)
 	{
-
-		f[i][i+1] = matrixs[i].first * matrixs[i].second * matrixs[i+1].second;
-
+		for (int i = 0; i <= s - x; i++)
+		{
+			int j = x + i - 1;
+			f[i][j] = numeric_limits<int>::max();
+			for (int k = i; k < j; k++)
+			{
+				int min = f[i][k] + f[k + 1][j] + matrixs[i].first * matrixs[k].second * matrixs[j].second;
+				if (min < f[i][j])
+					f[i][j] = min;
+			}
+		}
 	}
-
-	//for (auto i : f)
-	//{
-	//	for (auto j : i)
-	//	{
-	//		cout << j << " ";
-	//	}
-	//	cout << "\n";
-	//}
+	
+	ofstream write("output.txt");
+	write << f[0][s-1];
+	write.close();
 
 	return 0;
 }
