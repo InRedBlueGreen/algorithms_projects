@@ -1,36 +1,42 @@
 ﻿#include <fstream>
 #include <vector>
-#include <iostream>
 #include <utility>
-#include <cstdio>
 #include <limits>
 
 using namespace std;
 
 int main()
 {
-    ios::sync_with_stdio(false); cin.tie(0);
-    freopen("bst.in", "r", stdin);
-    freopen("bst.out", "w", stdout);
-    int n;
-    long long root;
-    cin >> n;
-    cin >> root;
-    vector<long long> peaks (n);
+    ifstream read("bst.in");
+    long long n, root;
+    read >> n;
+    read >> root;
+    vector<long long> peaks(n);
     peaks[0] = root;
     vector<pair<long long, long long>> interval(n);
     interval[0].first = numeric_limits<long long>::min();
     interval[0].second = numeric_limits<long long>::max();
+    vector<long long> line(n, 0);
+    vector<char> dir(n, 0);
 
     for (int i = 1; i < n; i++)
     {
-        int val, per;
+        long long val, per;
         char side;
-        read >> val >> per;
-        read >> side;
-        int ind = per - 1;
+        read >> val >> per >> side;
         peaks[i] = val;
-        if (side == 'L')
+        line[i] = per;
+        dir[i] = side;
+    }
+    read.close();
+
+    ofstream write("bst.out");
+    for (int i = 1; i < n; i++)
+    {
+        long long ind = line[i] - 1;
+        long long val = peaks[i];
+
+        if (dir[i] == 'L')
         {
             interval[i].first = interval[ind].first;
             interval[i].second = peaks[ind];
@@ -53,12 +59,10 @@ int main()
             }
         }
 
-        
+
     }
-    read.close();
-    
+
     write << "YES";
     write.close();
     return 0;
 }
-
