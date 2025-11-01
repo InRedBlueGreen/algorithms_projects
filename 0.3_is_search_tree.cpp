@@ -7,41 +7,35 @@ using namespace std;
 
 int main()
 {
+
     ifstream read("bst.in");
     long long n, root;
     read >> n;
     read >> root;
     vector<long long> peaks(n);
     peaks[0] = root;
-    vector<pair<long long, long long>> interval(n);
-    interval[0].first = numeric_limits<long long>::min();
-    interval[0].second = numeric_limits<long long>::max();
-    vector<long long> line(n, 0);
-    vector<char> dir(n, 0);
+    vector<long long> low_inter(n);
+    vector<long long> up_inter(n);
+    low_inter[0] = numeric_limits<long long>::min();
+    up_inter[0] = numeric_limits<long long>::max();
 
-    for (int i = 1; i < n; i++)
+    ofstream write("bst.out");
+
+    for (long long i = 1; i < n; i++)
     {
         long long val, per;
         char side;
-        read >> val >> per >> side;
+        read >> val >> per;
+        read >> side;
+        long long ind = per - 1;
         peaks[i] = val;
-        line[i] = per;
-        dir[i] = side;
-    }
-    read.close();
-
-    ofstream write("bst.out");
-    for (int i = 1; i < n; i++)
-    {
-        long long ind = line[i] - 1;
-        long long val = peaks[i];
-
-        if (dir[i] == 'L')
+        long long curr_v = peaks[ind];
+        if (side == 'L')
         {
-            interval[i].first = interval[ind].first;
-            interval[i].second = peaks[ind];
+            low_inter[i] = low_inter[ind];
+            up_inter[i] = curr_v;
 
-            if (!(val > interval[i].first && val < interval[i].second))
+            if (!(val > low_inter[i] && val < up_inter[i]))
             {
                 write << "NO";
                 return 0;
@@ -49,10 +43,10 @@ int main()
 
         }
         else {
-            interval[i].first = peaks[ind];
-            interval[i].second = interval[ind].second;
+            low_inter[i] = curr_v;
+            up_inter[i] = up_inter[ind];
 
-            if (!(val >= interval[i].first && val < interval[i].second))
+            if (!(val >= low_inter[i] && val < up_inter[i]))
             {
                 write << "NO";
                 return 0;
@@ -61,6 +55,7 @@ int main()
 
 
     }
+    read.close();
 
     write << "YES";
     write.close();
