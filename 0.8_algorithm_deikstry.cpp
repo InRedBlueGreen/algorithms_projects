@@ -26,7 +26,7 @@ int main()
 
 	priority_queue<pair <long long, int>, vector<pair<long long, int>>, greater<pair<long long, int>>> edges;
 	vector<bool> is_visited(n, false);
-	vector<long long> mark(n, LONG_MAX);
+	vector<long long> mark(n, LLONG_MAX);
 	mark[0] = 0;
 
 	edges.push({ mark[0], 0 });
@@ -42,9 +42,9 @@ int main()
 			for (int i = 0; i < list[p].size(); i++)
 			{
 				int p2 = list[p][i].first;
-				if (!is_visited[p2])
+				long long weight = e.first + (long long)list[p][i].second;
+				if (mark[p2] > weight)
 				{
-					long long weight = min((e.first + (long long)list[p][i].second), mark[p2]);
 					mark[p2] = weight;
 					edges.push({ mark[p2], p2 });
 				}
